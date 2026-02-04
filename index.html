@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fff;
+      padding-top: 40px;
+      overflow: hidden;
+    }
+
+    img {
+      width: 220px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 14px 28px;
+      margin: 10px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+    }
+
+    /* Floating hearts + fireworks */
+    .sparkle {
+      position: fixed;
+      top: -50px;
+      font-size: 26px;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BEGINNING: Minion Love -->
+  <img
+    src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+    alt="Minion Love"
+  />
+
+  <h2>Will you be my Valentine, babe? 💘</h2>
+
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😐</button>
+
+  <script>
+    let noScale = 1;
+    let yesScale = 1;
+    let clickCount = 0;
+
+    const noTexts = [
+      "No 😐",
+      "Wrong answer",
+      "Are you sure?",
+      "Think again",
+      "C’mon 😭",
+      "You better say yes",
+      "Babeee pleaseeee 🥺",
+      "Why are you like this",
+      "Okay last chance",
+      "…yes?"
+    ];
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    noBtn.addEventListener("click", () => {
+      clickCount++;
+
+      noScale -= 0.08;
+      yesScale += 0.12;
+
+      noBtn.textContent =
+        noTexts[Math.min(clickCount, noTexts.length - 1)];
+
+      noBtn.style.transform = `scale(${Math.max(noScale, 0.25)})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (clickCount >= noTexts.length - 1) {
+        noBtn.style.display = "none";
+      }
+    });
+
+    // Create floating hearts/fireworks
+    function sparkle() {
+      const emojis = ["🎆", "🎇", "❤️", "💖", "💘"];
+      const el = document.createElement("div");
+      el.className = "sparkle";
+      el.innerText =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+      document.body.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, 6000);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>YAYYYYY 💕🥰</h1>
+        <p>I can’t wait to marry you, babe 💍❤️</p>
+
+        <!-- ENDING: Kissing Cat -->
+        <img
+          src="https://media.giphy.com/media/12HZukMBlutpoQ/giphy.gif"
+          style="width:260px;margin-top:20px;"
+          alt="Kissing Cat"
+        />
+      `;
+
+      // Start sparkle/fireworks
+      setInterval(sparkle, 200);
+    });
+  </script>
+
+</body>
+</html>
